@@ -164,8 +164,9 @@ export const requestPasswordReset = async (req, res) => {
 
     await user.save();
 
-    //  link
-    const resetUrl = `http://localhost:5000/reset-password/${resetToken}`;
+    //  link (Point to Frontend URL instead of Backend/5000)
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+    const resetUrl = `${frontendUrl}/reset-password/${resetToken}`;
 
     //  email
     await transporter.sendMail({

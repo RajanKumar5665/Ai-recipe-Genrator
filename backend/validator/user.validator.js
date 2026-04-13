@@ -73,8 +73,12 @@ export const resetPasswordValidator = [
 
 export const changePasswordValidator = [
   body("currentPassword")
+    .notEmpty()
+    .withMessage("Current password is required"),
+
+  body("newPassword")
    .notEmpty()
-    .withMessage("Password is required")
+    .withMessage("New Password is required")
     .isLength({ min: 6, max: 20 })
     .withMessage("Password must be 6-20 characters")
     .matches(/[A-Z]/)
@@ -86,10 +90,9 @@ export const changePasswordValidator = [
     .matches(/[@$!%*?&]/)
     .withMessage("Must contain 1 special character"),
 
-    body("confirmPassword")
+  body("confirmPassword")
     .notEmpty()
     .withMessage("Confirm password is required")
-    .custom((value, { req }) => value === req.body.password)
+    .custom((value, { req }) => value === req.body.newPassword)
     .withMessage("Passwords do not match"),
-
 ];

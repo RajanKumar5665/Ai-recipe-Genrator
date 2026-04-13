@@ -45,7 +45,16 @@ export const AuthProvider = ({ children }) => {
             setUser(payload);
             return { success: true };
         } catch (error) {
-            return { success: false, message: error.response?.data?.message || 'Login failed' };
+            const data = error.response?.data;
+            let errorMessage = 'Login failed';
+            
+            if (data?.errors && data.errors.length > 0) {
+                errorMessage = data.errors[0].msg;
+            } else if (data?.message) {
+                errorMessage = data.message;
+            }
+            
+            return { success: false, message: errorMessage };
         }
     };
 
@@ -54,7 +63,18 @@ export const AuthProvider = ({ children }) => {
             await authAPI.register({ name, email, password });
             return await login(email, password);
         } catch (error) {
-            return { success: false, message: error.response?.data?.message || 'Registration failed' };
+            const data = error.response?.data;
+            let errorMessage = 'Registration failed';
+            
+            if (data?.errors && data.errors.length > 0) {
+                
+                errorMessage = data.errors[0].msg;
+            } else if (data?.message) {
+                // If it's a standard backend message
+                errorMessage = data.message;
+            }
+            
+            return { success: false, message: errorMessage };
         }
     };
 

@@ -14,9 +14,9 @@ const router = express.Router();
 router.use(isAtuhenticated);
 router.get("/", getShoppingItems);
 router.post("/", addShoppingItem);
-router.put("/:id", updateShoppingItem);
-router.delete("/:id", deleteShoppingItem);
 router.delete("/checked/clear", clearCheckedItems);
 router.post("/checked/to-pantry", checkedToPantry);
+router.put("/:id", updateShoppingItem);
+router.delete("/:id", deleteShoppingItem);
 
 export default router;

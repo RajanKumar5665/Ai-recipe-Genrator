@@ -45,6 +45,7 @@ export const authAPI = {
     login: (payload) => api.post('/auth/login', payload),
     me: () => api.get('/auth/me'),
     resetPasswordRequest: (payload) => api.post('/auth/forget-password', payload),
+    resetPassword: (token, payload) => api.post(`/auth/reset-password/${token}`, payload),
 };
 
 export const userAPI = {

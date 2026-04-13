@@ -195,14 +195,8 @@ const MealPlanner = () => {
                         setSelectedSlot(null);
                     }}
                     onSuccess={(newMeal) => {
-                        // Add to local state
-                        const updatedPlan = { ...mealPlan };
-                        const date = selectedSlot.date;
-                        if (!updatedPlan[date]) {
-                            updatedPlan[date] = {};
-                        }
-                        updatedPlan[date][selectedSlot.mealType] = newMeal;
-                        setMealPlan(updatedPlan);
+                        // Refresh the meal plan to ensure formatting is consistent
+                        loadMealPlan();
                         setShowAddModal(false);
                         setSelectedSlot(null);
                     }}

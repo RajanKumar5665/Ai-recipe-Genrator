@@ -4,7 +4,18 @@ import Navbar from '../components/Navbar';
 import toast from 'react-hot-toast';
 import { recipeAPI } from '../services/api';
 
-const CUISINES = ['Any', 'Italian', 'Mexican', 'Indian', 'Chinese', 'Japanese', 'Thai', 'French', 'Mediterranean', 'American'];
+const CUISINES = [
+    'Any',
+    'Rajasthani',
+    'Bihari',
+    'Bengali',
+    'Hydrabadi',
+    'Punjabi',
+    'Gujarati',
+    'Maharashtrian',
+    'South Indian',
+    'North Indian'
+];
 const DIETARY_OPTIONS = ['Vegetarian', 'Vegan', 'Gluten-Free', 'Dairy-Free', 'Keto', 'Paleo'];
 const COOKING_TIMES = [
     { value: 'quick', label: 'Quick (<30 min)' },

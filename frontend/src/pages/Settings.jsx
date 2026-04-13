@@ -7,7 +7,18 @@ import { useNavigate } from 'react-router-dom';
 import { userAPI } from '../services/api';
 
 const DIETARY_OPTIONS = ['Vegetarian', 'Vegan', 'Gluten-Free', 'Dairy-Free', 'Keto', 'Paleo'];
-const CUISINES = ['Any', 'Italian', 'Mexican', 'Indian', 'Chinese', 'Japanese', 'Thai', 'French', 'Mediterranean', 'American'];
+const CUISINES = [
+    'Any',
+    'Rajasthani',
+    'Bihari',
+    'Bengali',
+    'Hydrabadi',
+    'Punjabi',
+    'Gujarati',
+    'Maharashtrian',
+    'South Indian',
+    'North Indian'
+];
 
 const Settings = () => {
     const { user, logout } = useAuth();
@@ -95,7 +106,11 @@ const Settings = () => {
                 toast.success('Password changed successfully');
                 setPasswordData({ currentPassword: '', newPassword: '', confirmPassword: '' });
             })
-            .catch((error) => toast.error(error.response?.data?.message || 'Failed to change password'));
+            .catch((error) => {
+                const data = error.response?.data;
+                const errMessage = data?.errors?.[0]?.msg || data?.message || 'Failed to change password';
+                toast.error(errMessage);
+            });
     };
 
     const handleDeleteAccount = () => {
