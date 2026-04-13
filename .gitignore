@@ -1,4 +1,8 @@
+node_modules/
 .env
-/node_modules
-/dist
-/build
+dist/
+build/
+node_modules/
+.env
+package-lock.json
+.DS_Store
